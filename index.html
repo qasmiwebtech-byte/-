@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Trust Constitution - Darul Uloom Rahmania Supaul</title>
+
+  <!-- ✅ Google Font & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --cream: #FFF7E6;
+      --green: #0B6B3A;
+      --text: #1a1a1a;
+      --radius: 16px;
+      --gold: #d4af37;
+      --dark-gold: #b8941f;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f3f5f4;
+      font-family: "Merriweather", serif;
+      line-height: 1.9;
+    }
+
+    .wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 15px;
+    }
+
+    h1 {
+      color: var(--green);
+      text-align: center;
+      font-size: clamp(24px, 4vw, 38px);
+      font-weight: 700;
+      text-shadow: 0 0 8px rgba(11, 150, 80, 0.4);
+      margin-bottom: 15px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #555;
+      font-size: 18px;
+      margin-bottom: 25px;
+    }
+
+    /* 🔰 Main container with golden border */
+    .main-container {
+      width: min(100%, 950px);
+      border: 3px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 25px;
+      background: var(--cream);
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+      margin-bottom: 30px;
+    }
+
+    /* 🔰 Section box */
+    .section-box {
+      width: 100%;
+      background: white;
+      border: 2px solid var(--green);
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(11, 107, 58, 0.2);
+      transition: all 0.4s ease;
+    }
+
+    /* ✨ Golden Border for Header */
+    .section-header {
+      background: linear-gradient(to right, #0b6b3a, #138b4a);
+      color: white;
+      padding: 18px 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 18px;
+      font-weight: 600;
+      position: relative;
+      transition: 0.3s;
+      border-bottom: 1px solid var(--gold);
+      box-shadow: inset 0 -1px 0.5px rgba(212, 175, 55, 0.7);
+    }
+
+    .section-header::before {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0.9;
+      box-shadow: 0 0 6px rgba(212, 175, 55, 0.6);
+    }
+
+    .section-header:hover {
+      background: linear-gradient(to right, #0d8f4b, #15a65b);
+      transform: scale(1.01);
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.6);
+    }
+
+    .section-header i {
+      margin-right: 12px;
+      font-size: 22px;
+      min-width: 25px;
+    }
+
+    .arrow {
+      transition: transform 0.3s ease;
+    }
+
+    .section-box.active .arrow {
+      transform: rotate(180deg);
+    }
+
+    .section-content {
+      max-height: 0;
+      overflow: hidden;
+      background: white;
+      color: var(--text);
+      font-size: 17px;
+      text-align: justify;
+      white-space: pre-wrap;
+      padding: 0 20px;
+      transition: all 0.6s ease;
+    }
+
+    .section-box.active .section-content {
+      max-height: 3000px;
+      padding: 20px;
+    }
+
+    .pattern {
+      width: 100%;
+      max-width: 960px;
+      height: 16px;
+      margin-top: 25px;
+      background: repeating-linear-gradient(
+        135deg,
+        var(--green),
+        var(--green) 8px,
+        transparent 8px,
+        transparent 16px
+      ),
+      repeating-linear-gradient(
+        45deg,
+        var(--green),
+        var(--green) 8px,
+        transparent 8px,
+        transparent 16px
+      );
+      opacity: 0.8;
+      border-radius: 5px;
+    }
+    
+    /* 🔰 Registration info box */
+    .registration-box {
+      background: white;
+      border: 2px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 25px;
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+      text-align: center;
+    }
+    
+    .registration-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 10px;
+    }
+    
+    .registration-details {
+      font-size: 18px;
+      color: var(--text);
+    }
+    
+    /* 🔰 Enhanced section designation */
+    .section-designation {
+      font-style: italic;
+      color: #f8f8f8;
+      margin-top: 8px;
+      font-size: 16px;
+      font-weight: 500;
+      background: rgba(11, 107, 58, 0.7);
+      padding: 6px 12px;
+      border-radius: 8px;
+      display: inline-block;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      border-left: 3px solid var(--gold);
+    }
+    
+    .section-name-container {
+      display: flex;
+      flex-direction: column;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="wrapper">
+    <h1>Trust Constitution of Darul Uloom Rahmania</h1>
+    <div class="subtitle">Madrasah Rahmaniya, Supaul Darbhanga</div>
+
+    <!-- ✅ Main container with golden border -->
+    <div class="main-container">
+      <!-- ✅ Registration Information -->
+      <div class="registration-box">
+        <div class="registration-title">TRUST DEED OF MADRASA RAHMANIA</div>
+        <div class="registration-details">
+          At – Supaul, P.O – Biraul, Distt. – Darbhanga – 847203<br>
+          Reg. No. 96/7-2018
+        </div>
+      </div>
+
+      <!-- ✅ All Section Boxes -->
+      <div class="section-box">
+        <div class="section-header">
+          <div class="section-name-container">
+            <div>
+              <i class="fa-solid fa-landmark"></i> Background of the Establishment
+            </div>
+            <div class="section-designation">Historical Context of Madrasah Rahmaniya Supaul</div>
+          </div>
+          <i class="fa-solid fa-chevron-down arrow"></i>
+        </div>
+        <div class="section-content">
+          Madrasa Rahmania Supaul, located at Post Office Biraul, District Darbhanga, Bihar, was established against a historical backdrop of social and educational deprivation nearly a century ago. The entire region, extending about one hundred kilometers east, north, and south, was densely populated by Muslims but remained deprived of life's basic resources and far removed from education and civilization. Due to ignorance, superstitions, and false beliefs, the community suffered from various anxieties and confusions. There was no trace of educational activity—neither primary nor secondary schools, nor any institution of religious learning.
+
+          The region was also frequently afflicted by the devastating floods of two major rivers of North Bihar, Kamla Balan and Kosi, both originating from Nepal. These natural calamities caused great destruction and rendered the area backward in terms of communication and economy.
+
+          In this background, for the propagation of Islamic sciences, the teachings of the Holy Prophet ﷺ, and the promotion of human values, the great saint and scholar Hazrat Maulana Muhammad Arif Saheb Harsinghpuri (رحمۃ اللہ علیہ), under the instruction of his spiritual guide, Hazrat Maulana Syed Muhammad Ali Mungeri (رحمۃ اللہ علیہ) — the founder of Darul Uloom Nadwatul Ulama, Lucknow — established Madrasa Rahmania in the large Muslim township of Supaul. The name was given in honor of Hazrat Maulana Fazlur Rahman Ganj Muradabadi (رحمۃ اللہ علیہ), a great saint of his time. Hazrat Arif Saheb himself took charge of the teaching and educational duties from the very beginning.
+        </div>
+      </div>
+
+      <div class="section-box">
+        <div class="section-header">
+          <div class="section-name-container">
+            <div>
+              <i class="fa-solid fa-bullseye"></i> Fundamental Objectives of the Institution
+            </div>
+            <div class="section-designation">Core Mission and Vision</div>
+          </div>
+          <i class="fa-solid fa-chevron-down arrow"></i>
+        </div>
+        <div class="section-content">
+          To spread the light of knowledge throughout the region.
+          To develop religious awareness and strengthen human values in every community through Islamic education.
+          To eradicate harmful customs and superstitions through the message of Islam, thereby establishing a righteous society.
+          To instill in people the greatness and respect of the Qur'an and Hadith.
+          To remove ignorance and innovations (Bid'ah) from society.
+          To strive for the defense and welfare of the beloved homeland (India).
+          To establish an educational system that gives primary importance to Qur'an and Hadith, Islamic Jurisprudence (Fiqh), and Arabic Literature, while also including Mathematics, English, Science, Hindi, and other modern subjects.
+          Currently, the syllabus follows the model of Darul Uloom Deoband, Mazahirul Uloom Saharanpur, and Darul Uloom Nadwatul Ulama, Lucknow.
+          To organize conferences, graduation ceremonies for scholars (Ulama) and memorizers of the Qur'an (Huffaz), as well as seminars and gatherings on moral and reformative topics to promote human values.
+        </div>
+      </div>
+
+      <div class="section-box">
+        <div class="section-header">
+          <div class="section-name-container">
+            <div>
+              <i class="fa-solid fa-hand-holding-heart"></i> Resources for Educational and Developmental Activities
+            </div>
+            <div class="section-designation">Funding and Leadership Structure</div>
+          </div>
+          <i class="fa-solid fa-chevron-down arrow"></i>
+        </div>
+        <div class="section-content">
+          The foundation and progress of this institution have been built upon the donations, alms, and charitable contributions of the general Muslim public. From these funds, the hostel (Darul Iqama) was constructed, and a large number of students began residing there for their studies.
+
+          For nearly half a century, the presidency of the institution remained under the leadership of Hazrat Amir-e-Shariat IV, Maulana Syed Shah Muntakh Allah Rahmani (رحمۃ اللہ علیہ) — General Secretary of the All India Muslim Personal Law Board. Under his guidance, the educational and training departments of the Madrasa continued to function smoothly.
+
+          After his passing, the presidency was held by Hazrat Maulana Syed Muhammad Wali Rahmani Saheb (رحمۃ اللہ علیہ) — Sajjada Nashin of Khanqah Rahmani, Munger, General Secretary of the All India Muslim Personal Law Board, and Amir-e-Shariat of Bihar, Odisha, and Jharkhand.
+
+          The present President of the institution is Mufakkir-e-Millat, Hazrat Maulana Syed Ahmad Wali Faisal Saheb Rahmani (Damat Barkatuhum) — Sajjada Nashin of Khanqah Rahmani, Munger, and Amir-e-Shariat of Bihar, Odisha, and Jharkhand. The President's decisions regarding all matters of the Madrasa are final and binding. The educational, training, and administrative activities of Madrasa Rahmania continue under his supervision and guidance.
+
+          In view of these noble objectives, a formal constitution of Madrasa Rahmania was framed and implemented in 1965, and now, the Madrasa Rahmania Trust has been officially registered.
+        </div>
+      </div>
+    </div>
+
+    <div class="pattern"></div>
+  </main>
+
+  <!-- ✅ Accordion JS -->
+  <script>
+    const boxes = document.querySelectorAll('.section-box');
+    boxes.forEach(box => {
+      box.querySelector('.section-header').addEventListener('click', () => {
+        box.classList.toggle('active');
+      });
+    });
+  </script>
+</body>
+</html>
